@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src *;">
+    <title>千山之上</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+
+<body>
+    <!-- Barra de título customizada -->
+    <header class="titlebar">
+        <div class="titlebar-drag">
+            <div class="titlebar-logo">
+                <div class="logo-frame">
+                    <img src="../logobranca.jpg" alt="Logo" class="logo-image">
+                </div>
+                <span>千山之上</span>
+            </div>
+        </div>
+        <div class="titlebar-controls">
+            <button id="btn-minimize" class="titlebar-btn" aria-label="Minimizar">
+                <svg width="12" height="12" viewBox="0 0 12 12">
+                    <rect y="5" width="12" height="2" fill="currentColor" />
+                </svg>
+            </button>
+            <button id="btn-maximize" class="titlebar-btn" aria-label="Maximizar">
+                <svg width="12" height="12" viewBox="0 0 12 12">
+                    <rect x="1" y="1" width="10" height="10" stroke="currentColor" stroke-width="2" fill="none" />
+                </svg>
+            </button>
+            <button id="btn-close" class="titlebar-btn titlebar-btn-close" aria-label="Fechar">
+                <svg width="12" height="12" viewBox="0 0 12 12">
+                    <path d="M1 1L11 11M1 11L11 1" stroke="currentColor" stroke-width="2" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Container principal -->
+    <main class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-tab="accounts" title="Sessões">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                        <circle cx="9" cy="7" r="4" />
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                    </svg>
+                    <span>会话</span>
+                </button>
+                <button class="nav-item" data-tab="account" title="Conta">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    <span>账户</span>
+                </button>
+                <button class="nav-item" data-tab="notes" title="Anotações">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                        <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                    <span>笔记</span>
+                </button>
+                <button class="nav-item" data-tab="robot" title="Robô">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="11" width="18" height="10" rx="2" />
+                        <circle cx="12" cy="5" r="2" />
+                        <path d="M12 7v4" />
+                        <line x1="8" y1="16" x2="8" y2="16" />
+                        <line x1="16" y1="16" x2="16" y2="16" />
+                    </svg>
+                    <span>机器人</span>
+                </button>
+            </nav>
+
+
+
+        </aside>
+
+        <!-- Área de conteúdo -->
+        <div class="content-area">
+            <!-- Panels -->
+            <div class="panels">
+                <!-- Panel: Contas -->
+                <section class="panel active" id="panel-accounts">
+                    <div class="panel-header">
+                        <div class="header-top">
+                            <div>
+                                <h2>活跃会话</h2>
+                                <p>管理您的 WhatsApp 和 Telegram 账户</p>
+                            </div>
+                            <div class="search-container">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" class="search-icon">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                </svg>
+                                <input type="text" id="account-search" placeholder="搜索账户..." class="search-input">
+                            </div>
+                        </div>
+                        <!-- UI Actions -->
+                        <div class="header-actions">
+                            <button class="btn btn-secondary" id="btn-minimize-all" title="最小化所有窗口 (Minimize All)">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <rect x="4" y="14" width="16" height="2" rx="1" />
+                                    <path d="M4 14h16" />
+                                </svg>
+                                最小化 (Minimize)
+                            </button>
+                            <button class="btn btn-danger" id="btn-emergency-stop" title="断开所有连接 (Emergency Stop)">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path
+                                        d="M18.364 5.636a9 9 0 0 1 0 12.728m0 0l-2.829-2.829m2.829 2.829L21 21M15.536 8.464a5 5 0 0 1 0 7.072m0 0l-2.829-2.829m-4.243 2.829a4.978 4.978 0 0 1 0-1.414v0c.106-2.617 2.126-4.771 4.771-4.771" />
+                                    <path d="M12 2v4m0 16v2M4.929 4.929l2.828 2.828M16.243 16.243l2.828 2.828"
+                                        stroke-linecap="round" />
+                                </svg>
+                                紧急停止 (STOP)
+                            </button>
+                        </div>
+
+                        <!-- IP Status -->
+                        <div class="ip-status-container">
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <div class="detail-icon"
+                                    style="width: 24px; height: 24px; background: rgba(0,0,0,0.05); border-radius: 6px;">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <line x1="2" y1="12" x2="22" y2="12"></line>
+                                        <path
+                                            d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+                                        </path>
+                                    </svg>
+                                </div>
+                                <span id="ip-display-text"
+                                    style="font-family: 'JetBrains Mono', monospace; color: var(--text-secondary); font-size: 13px;">IP:
+                                    <span class="loading-dots">正在检测...</span></span>
+                            </div>
+                            <button id="btn-refresh-ip" class="card-action-btn"
+                                style="width: 28px; height: 28px; background: transparent;" title="刷新 (Refresh)">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M23 4v6h-6"></path>
+                                    <path d="M1 20v-6h6"></path>
+                                    <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15">
+                                    </path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Account Sections by Platform -->
+                    <div class="accounts-sections" id="accounts-sections">
+                        <!-- WhatsApp Section -->
+                        <div class="platform-section" id="whatsapp-section">
+                            <div class="accounts-section-header">
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                        <path
+                                            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+                                    </svg>
+                                    <span>WhatsApp</span>
+                                </div>
+                                <span class="section-count" id="whatsapp-count">0</span>
+                            </div>
+                            <div class="section-accounts" id="whatsapp-accounts"></div>
+                        </div>
+
+                        <!-- Telegram Section -->
+                        <div class="platform-section" id="telegram-section">
+                            <div class="accounts-section-header">
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                        <path
+                                            d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+                                    </svg>
+                                    <span>Telegram</span>
+                                </div>
+                                <span class="section-count" id="telegram-count">0</span>
+                            </div>
+                            <div class="section-accounts" id="telegram-accounts"></div>
+                        </div>
+
+                        <!-- Add Account Button -->
+                        <button class="add-account-btn" id="btn-add-account-quick" title="Adicionar Conta">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19" />
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                            </svg>
+                            <span>添加新账户</span>
+                        </button>
+                    </div>
+
+                    <div class="empty-state" id="empty-accounts">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <line x1="19" y1="8" x2="19" y2="14" />
+                            <line x1="22" y1="11" x2="16" y2="11" />
+                        </svg>
+                        <h3>未添加账户</h3>
+                        <p>点击下方按钮开始使用</p>
+                        <button class="btn-primary" id="btn-add-account-empty" style="margin-top: 16px;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" style="margin-right: 8px;">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            添加账户
+                        </button>
+                    </div>
+
+                    <!-- Hidden grid for compatibility -->
+                    <div id="accounts-grid" style="display:none;"></div>
+                </section>
+
+                <!-- Panel: Adicionar Conta -->
+                <section class="panel" id="panel-add-account">
+                    <div class="panel-header">
+                        <h2>添加新账户</h2>
+                        <p>选择要添加的平台</p>
+                    </div>
+                    <div class="add-account-options">
+                        <button class="platform-card" data-platform="whatsapp">
+                            <div class="platform-icon whatsapp">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                                </svg>
+                            </div>
+                            <h3>WhatsApp 网页版</h3>
+                            <p>连接您的 WhatsApp 账户</p>
+                        </button>
+                        <button class="platform-card" data-platform="telegram">
+                            <div class="platform-icon telegram">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+                                </svg>
+                            </div>
+                            <h3>Telegram 网页版</h3>
+                            <p>连接您的 Telegram 账户</p>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Panel: Logs -->
+                <!-- Panel: Notas -->
+                <section class="panel" id="panel-notes">
+                    <div class="panel-header">
+                        <div class="header-top">
+                            <div>
+                                <h2>个人笔记</h2>
+                                <p>保存您的草稿、想法和观察</p>
+                            </div>
+                            <span id="notes-status" class="status-saved">自动保存</span>
+                            <button class="btn-primary" id="btn-save-notes">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                                    <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                                    <polyline points="7 3 7 8 15 8"></polyline>
+                                </svg>
+                                保存笔记
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="notes-container">
+                        <div class="notes-editor-wrapper">
+                            <textarea id="user-notes" placeholder="在此输入您的笔记..."></textarea>
+                            <div class="notes-status" id="notes-status">Salvo</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Panel: Conta (New) -->
+                <section class="panel" id="panel-account">
+                    <div class="panel-header">
+                        <h2>我的账户</h2>
+                        <p>您的许可证和订阅详情</p>
+                    </div>
+
+                    <div class="account-details-container">
+                        <!-- Moved License Card Here -->
+                        <div class="license-info-card full-width" id="license-info-card">
+                            <div class="license-card-bg"></div>
+                            <div class="license-header-visual">
+                                <div class="license-icon-box large">
+                                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                                    </svg>
+                                </div>
+                                <div class="license-title-group">
+                                    <span class="license-app-name large">高级许可证</span>
+                                    <div class="license-status-badge large" id="license-status-badge">
+                                        <span class="status-dot"></span>
+                                        <span class="status-text" id="license-display-status">验证中...</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="license-details grid-layout">
+                                <div class="license-detail-item large">
+                                    <div class="detail-icon">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                        </svg>
+                                    </div>
+                                    <div class="detail-content">
+                                        <span class="detail-label">访问密钥</span>
+                                        <span class="detail-value code-font large" id="license-display-key">...</span>
+                                    </div>
+                                </div>
+
+                                <div class="license-detail-item large">
+                                    <div class="detail-icon">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="12" r="10"></circle>
+                                            <polyline points="12 6 12 12 16 14"></polyline>
+                                        </svg>
+                                    </div>
+                                    <div class="detail-content">
+                                        <span class="detail-label">有效期</span>
+                                        <span class="detail-value large" id="license-display-validity">...</span>
+                                    </div>
+                                </div>
+
+                                <div class="license-detail-item large">
+                                    <div class="detail-icon">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                            <circle cx="9" cy="7" r="4"></circle>
+                                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                        </svg>
+                                    </div>
+                                    <div class="detail-content">
+                                        <span class="detail-label">账户限额</span>
+                                        <span class="detail-value large" id="license-display-limit">...</span>
+                                    </div>
+                                </div>
+
+                                <div class="license-detail-item large">
+                                    <div class="detail-icon">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                                            <line x1="8" y1="21" x2="16" y2="21"></line>
+                                            <line x1="12" y1="17" x2="12" y2="21"></line>
+                                        </svg>
+                                    </div>
+                                    <div class="detail-content">
+                                        <span class="detail-label">授权 MAC</span>
+                                        <span class="detail-value code-font large" id="license-display-mac">...</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="license-footer-decor">
+                                <div class="shine-effect"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Panel: Configurações (REMOVIDO - Hardcoded) -->
+
+
+                <!-- Container de WebViews -->
+                <div class="webview-container" id="webview-container"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal glass-card">
+            <div class="modal-header">
+                <h3 id="modal-title">确认</h3>
+                <button class="btn-icon modal-close" id="modal-close">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="modal-cancel">取消</button>
+                <button class="btn btn-primary" id="modal-confirm">确认</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/renderer.js"></script>
+    <script src="js/accounts.js"></script>
+    <script src="js/webview-manager.js"></script>
+</body>
+
+</html>

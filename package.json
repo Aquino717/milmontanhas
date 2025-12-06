@@ -1,0 +1,74 @@
+{
+  "name": "multi-webview-translator",
+  "version": "1.0.0",
+  "description": "Desktop app with multi-WebView translation for WhatsApp and Telegram",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "clean": "node scripts/clean.js",
+    "build": "electron-builder --win --publish never",
+    "pack": "electron-builder --dir"
+  },
+  "keywords": [
+    "electron",
+    "whatsapp",
+    "telegram",
+    "translation",
+    "webview"
+  ],
+  "author": "Carlo",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Aquino717/milmontanhas.git"
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1"
+  },
+  "build": {
+    "appId": "com.translator.multiwebview",
+    "productName": "千山之上",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "license-validator.js",
+      "webview-preload.js",
+      "serviceAccountKey.json",
+      "src/**/*",
+      "robot/**/*",
+      "!server/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "logobranca.ico",
+      "publish": [
+        "github"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "千山之上"
+    },
+    "compression": "maximum",
+    "removePackageScripts": true,
+    "asar": true,
+    "asarUnpack": [
+      "robot/dist/*.exe"
+    ],
+    "publish": {
+      "provider": "github",
+      "owner": "Aquino717",
+      "repo": "milmontanhas"
+    }
+  },
+  "dependencies": {
+    "electron-updater": "^6.6.2"
+  }
+}
